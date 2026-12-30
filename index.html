@@ -54,8 +54,9 @@ const CARD = {
 
 const tel = CARD.phone.replace(/[^\d+]/g, "");
 const shareUrl = "https://liff.line.me/" + LIFF_ID;
-const details = [CARD.title, CARD.edu, [CARD.email, CARD.phone, CARD.office].filter(Boolean).join("\n"),
-  [CARD.address, CARD.taxId && "統一編號 " + CARD.taxId].filter(Boolean).join("\n")].filter(Boolean);
+const details = [CARD.title, [CARD.email, CARD.phone, CARD.office].filter(Boolean).join("\n"),
+  [CARD.address, CARD.taxId && "統一編號 " + CARD.taxId].filter(Boolean).join("\n"),
+  CARD.edu].filter(Boolean);
 const links = [
   ...(tel ? [{ label: "點擊撥打電話", url: "tel:" + tel }] : []),
   ...CARD.links
