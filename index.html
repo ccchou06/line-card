@@ -55,8 +55,8 @@ const details = [CARD.title, [CARD.email, CARD.phone].filter(Boolean).join("\n")
   [CARD.address, CARD.taxId && "統一編號 " + CARD.taxId].filter(Boolean).join("\n"),
   CARD.edu].filter(Boolean);
 const links = [
-  ...(tel ? [{ label: "撥打電話", url: "tel:" + tel }] : []),
-  ...(CARD.email ? [{ label: "寄送 Email", url: "https://ccchou06.github.io/line-card/mail.html?openExternalBrowser=1" }] : []),
+  ...(tel ? [{ label: "Call", url: "tel:" + tel }] : []),
+  ...(CARD.email ? [{ label: "Email", url: "https://ccchou06.github.io/line-card/mail.html?openExternalBrowser=1" }] : []),
   ...CARD.links
 ];
 
