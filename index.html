@@ -78,7 +78,8 @@ function buildFlex() {
       type: "box", layout: "vertical", spacing: "sm",
       contents: [
         { type: "separator", color: "#AAAAAA" },
-        ...links.map(l => button(l.label, l.url, "#42659A"))
+        ...links.map(l => button(l.label, l.url, "#42659A")),
+        button("分享此名片給好友", "https://liff.line.me/" + LIFF_ID, "#CC0000")
       ]
     }
   };
