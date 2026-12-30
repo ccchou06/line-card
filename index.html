@@ -42,7 +42,6 @@ const CARD = {
   edu:     "NCCU EMBA 27 全球企業家組",
   email:   "gchou@fortinet.com",
   phone:   "+886 988 895 297",            // 手機，也是「點擊撥打電話」撥出的號碼
-  office:  "02 2796 1666 分機 63830",
   address: "115028 台北市南港區南港路二段1號10樓",
   taxId:   "27252915",
   links: [                                // 想加的按鈕，url 需為 https
@@ -52,7 +51,7 @@ const CARD = {
 // ==========================================================
 
 const tel = CARD.phone.replace(/[^\d+]/g, "");
-const details = [CARD.title, [CARD.email, CARD.phone, CARD.office].filter(Boolean).join("\n"),
+const details = [CARD.title, [CARD.email, CARD.phone].filter(Boolean).join("\n"),
   [CARD.address, CARD.taxId && "統一編號 " + CARD.taxId].filter(Boolean).join("\n"),
   CARD.edu].filter(Boolean);
 const links = [
