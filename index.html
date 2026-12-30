@@ -15,7 +15,7 @@
   h1 { font-size: 22px; margin: 0 0 16px; }
   .body p { margin: 0 0 16px; color: #666; font-size: 16px; line-height: 1.4; white-space: pre-line; overflow-wrap: anywhere; }
   .links { border-top: 1px solid #aaa; margin: 0 12px; padding: 8px 0; }
-  .links a { display: block; text-align: center; padding: 14px; color: #55555f; text-decoration: none; font-size: 16px; }
+  .links a { display: block; text-align: center; padding: 14px; color: #42659a; text-decoration: none; font-size: 16px; }
   button { width: 100%; margin-top: 20px; padding: 15px; border: 0; border-radius: 12px;
            background: #067a3e; color: #fff; font-size: 17px; font-weight: 700; }
   button:disabled { background: #6b7280; }
@@ -36,7 +36,7 @@ const LIFF_ID = "2013499498-JqJ7XPHP";
 const CARD = {
   company: "FORTINET",
   color:   "#B8261B",                     // 上方色塊顏色
-  logoUrl: "",                            // 可填公司提供的橫幅圖片網址（https，建議 900x240）
+  logoUrl: "https://ccchou06.github.io/line-card/logo.png",                            // 可填公司提供的橫幅圖片網址（https，建議 900x240）
   name:    "周晉吉 Green Chou",
   title:   "Vice President, Taiwan\n業務副總經理",
   edu:     "NCCU EMBA 27 全球企業家組",
@@ -47,18 +47,17 @@ const CARD = {
   taxId:   "27252915",
   links: [                                // 想加的按鈕，url 需為 https
     // { label: "加入 LINE 好友", url: "https://line.me/ti/p/xxxx" },
-    { label: "公司網站", url: "https://www.fortinet.com" }
   ]
 };
 // ==========================================================
 
 const tel = CARD.phone.replace(/[^\d+]/g, "");
-const shareUrl = "https://liff.line.me/" + LIFF_ID;
 const details = [CARD.title, [CARD.email, CARD.phone, CARD.office].filter(Boolean).join("\n"),
   [CARD.address, CARD.taxId && "統一編號 " + CARD.taxId].filter(Boolean).join("\n"),
   CARD.edu].filter(Boolean);
 const links = [
-  ...(tel ? [{ label: "點擊撥打電話", url: "tel:" + tel }] : []),
+  ...(tel ? [{ label: "撥打電話", url: "tel:" + tel }] : []),
+  ...(CARD.email ? [{ label: "寄送 Email", url: "https://ccchou06.github.io/line-card/mail.html?openExternalBrowser=1" }] : []),
   ...CARD.links
 ];
 
@@ -80,8 +79,7 @@ function buildFlex() {
       type: "box", layout: "vertical", spacing: "sm",
       contents: [
         { type: "separator", color: "#AAAAAA" },
-        ...links.map(l => button(l.label, l.url, "#55555F")),
-        button("分享此名片給好友", shareUrl, "#CC0000")
+        ...links.map(l => button(l.label, l.url, "#42659A"))
       ]
     }
   };
