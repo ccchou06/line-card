@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鄭筱霏 Sophie Cheng 電子名片</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px 16px; background: #d3dae7; color: #333;
+         font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", sans-serif; }
+  main { max-width: 340px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 18px; overflow: hidden; }
+  .head { color: #fff; text-align: center; font-weight: 700; font-size: 22px; padding: 28px 16px; }
+  .body { padding: 22px 22px 18px; }
+  h1 { font-size: 22px; margin: 0 0 16px; }
+  .body p { margin: 0 0 16px; color: #666; font-size: 16px; line-height: 1.4; white-space: pre-line; overflow-wrap: anywhere; }
+  .links { border-top: 1px solid #aaa; margin: 0 12px; padding: 8px 0; }
+  .links a { display: block; text-align: center; padding: 14px; color: #42659a; text-decoration: none; font-size: 16px; }
+  button { width: 100%; margin-top: 20px; padding: 15px; border: 0; border-radius: 12px;
+           background: #067a3e; color: #fff; font-size: 17px; font-weight: 700; }
+  button:disabled { background: #6b7280; }
+  #status { text-align: center; font-size: 15px; line-height: 1.5; min-height: 1.5em; }
+</style>
+</head>
+<body>
+<main>
+  <div class="card" id="preview"></div>
+  <button id="share" disabled>分享此名片給好友</button>
+  <p id="status" role="status"></p>
+</main>
+
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+// ====== 只需要修改這一區；留空的欄位不會出現在名片上 ======
+const LIFF_ID = "2013500143-UTjCfOSd";
+const CARD = {
+  company: "FORTINET",
+  color:   "#B8261B",                     // 上方色塊顏色
+  logoUrl: "https://ccchou06.github.io/line-card/logo.png",                            // 可填公司提供的橫幅圖片網址（https，建議 900x240）
+  name:    "鄭筱霏 Sophie Cheng",
+  title:   "Major Account Manager\n業務協理",
+  edu:     "",
+  email:   "csophie@fortinet.com",
+  phone:   "+886 966 738 666",            // 手機，也是「點擊撥打電話」撥出的號碼
+  address: "115028\n台北市南港區南港路二段1號10樓",
+  taxId:   "27252915",
+  links: [                                // 想加的按鈕，url 需為 https
+    // { label: "加入 LINE 好友", url: "https://line.me/ti/p/xxxx" },
+  ]
+};
+// ==========================================================
+
+const tel = CARD.phone.replace(/[^\d+]/g, "");
+const details = [CARD.title, [CARD.email, CARD.phone].filter(Boolean).join("\n"),
+  [CARD.address, CARD.taxId && "統一編號 " + CARD.taxId].filter(Boolean).join("\n"),
+  CARD.edu].filter(Boolean);
+const links = [
+  ...(tel ? [{ label: "Call", url: "tel:" + tel }] : []),
+  ...(CARD.email ? [{ label: "Email", url: "https://ccchou06.github.io/line-card/sophie/mail.html?openExternalBrowser=1" }] : []),
+  ...CARD.links
+];
+
+function buildFlex() {
+  const button = (label, uri, color) => ({
+    type: "button", style: "link", height: "sm", color,
+    action: { type: "uri", label, uri }
+  });
+  const bubble = {
+    type: "bubble",
+    body: {
+      type: "box", layout: "vertical", spacing: "lg",
+      contents: [
+        { type: "text", text: CARD.name, weight: "bold", size: "xl", color: "#333333", wrap: true },
+        ...details.map(text => ({ type: "text", text, size: "md", color: "#666666", wrap: true }))
+      ]
+    },
+    footer: {
+      type: "box", layout: "vertical", spacing: "sm",
+      contents: [
+        { type: "separator", color: "#AAAAAA" },
+        ...links.map(l => button(l.label, l.url, "#42659A")),
+        button("分享此名片給好友", "https://liff.line.me/" + LIFF_ID, "#CC0000")
+      ]
+    }
+  };
+  if (CARD.logoUrl) {
+    bubble.hero = { type: "image", url: CARD.logoUrl, size: "full", aspectRatio: "15:4", aspectMode: "cover" };
+  } else {
+    bubble.header = {
+      type: "box", layout: "vertical", backgroundColor: CARD.color, paddingAll: "28px",
+      contents: [{ type: "text", text: CARD.company, color: "#FFFFFF", weight: "bold", size: "xl", align: "center" }]
+    };
+  }
+  return { type: "flex", altText: CARD.name + " 的電子名片", contents: bubble };
+}
+
+function renderPreview() {
+  const root = document.getElementById("preview");
+  const add = (parent, tag, cls, text) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text) el.textContent = text;
+    parent.appendChild(el);
+    return el;
+  };
+  if (CARD.logoUrl) {
+    const img = add(root, "img");
+    img.src = CARD.logoUrl; img.alt = CARD.company;
+    img.style.cssText = "display:block;width:100%;aspect-ratio:15/4;object-fit:cover";
+  } else {
+    add(root, "div", "head", CARD.company).style.background = CARD.color;
+  }
+  const body = add(root, "div", "body");
+  add(body, "h1", "", CARD.name);
+  details.forEach(t => add(body, "p", "", t));
+  if (links.length) {
+    const nav = add(root, "div", "links");
+    links.forEach(l => { add(nav, "a", "", l.label).href = l.url; });
+  }
+}
+
+const shareBtn = document.getElementById("share");
+const say = t => { document.getElementById("status").textContent = t; };
+
+async function share() {
+  shareBtn.disabled = true;
+  try {
+    const result = await liff.shareTargetPicker([buildFlex()], { isMultiple: true });
+    say(result ? "名片已送出" : "已取消分享");
+  } catch (e) {
+    say("分享失敗：" + e.message);
+  } finally {
+    shareBtn.disabled = false;
+  }
+}
+
+async function start() {
+  renderPreview();
+  if (!LIFF_ID) { say("預覽模式：填入 LIFF ID 後即可分享"); return; }
+  try {
+    await liff.init({ liffId: LIFF_ID });
+    if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
+    if (!liff.isApiAvailable("shareTargetPicker")) {
+      say("請在 LINE Developers 開啟 shareTargetPicker，並更新 LINE 版本");
+      return;
+    }
+    shareBtn.addEventListener("click", share);
+    shareBtn.disabled = false;
+  } catch (e) {
+    say("無法啟動 LINE 分享：" + e.message);
+  }
+}
+start();
+</script>
+</body>
+</html>
